@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>18944b61-8f25-47fc-8d2b-ed9ae9ffa1cc</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>cost_search.py</StartupFile>
+    <StartupFile>evaluation.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
@@ -28,11 +28,23 @@
     <Compile Include="database.py">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="evaluation.py">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="graph_builder.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="greedy_search.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="heuristic.py">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="MemoryBoxAI.py" />
     <Compile Include="memory_manager.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="A_star.py">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="search_algorithms.py">

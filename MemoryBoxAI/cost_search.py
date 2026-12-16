@@ -1,3 +1,4 @@
+## UCS
 
 import heapq
 
@@ -7,6 +8,7 @@ def ucs(graph, start, goal):
     priority_queue = [(0, [start])]
 
     visited = set()
+    nodes_visited = 0
 
     while priority_queue:
 
@@ -15,13 +17,13 @@ def ucs(graph, start, goal):
         current_node = path[-1]
 
         if current_node == goal:
-            return path, current_cost
+            return path, current_cost, nodes_visited
 
         if current_node in visited:
             continue
 
         visited.add(current_node)
-
+        nodes_visited += 1
         for neighbor, cost in graph[current_node]:
 
             if neighbor not in visited:
@@ -35,7 +37,8 @@ def ucs(graph, start, goal):
                     (new_cost, new_path)
                 )
 
-    return None, float("inf")
+    return None, float("inf"), nodes_visited
+
 
 if __name__ == "__main__":
 
