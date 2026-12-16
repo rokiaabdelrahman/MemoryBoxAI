@@ -16,14 +16,15 @@ def ucs(graph, start, goal):
 
         current_node = path[-1]
 
-        if current_node == goal:
-            return path, current_cost, nodes_visited
-
         if current_node in visited:
             continue
 
         visited.add(current_node)
         nodes_visited += 1
+
+        if current_node == goal:
+            return path, current_cost, nodes_visited
+
         for neighbor, cost in graph[current_node]:
 
             if neighbor not in visited:
@@ -39,23 +40,3 @@ def ucs(graph, start, goal):
 
     return None, float("inf"), nodes_visited
 
-
-if __name__ == "__main__":
-
-    from graph_builder import memories, graph
-
-    start = 1
-    goal = 4
-
-    path, total_cost = ucs(graph, start, goal)
-
-    if path:
-        print("UCS Result:")
-
-        for memory_id in path:
-            print(memories[memory_id])
-
-        print("Total Cost:", total_cost)
-
-    else:
-        print("No Path Found!")
