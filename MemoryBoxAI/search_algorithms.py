@@ -4,7 +4,8 @@ from collections import deque
 
 # BFS
 def bfs(graph, start, goal):
-
+    if start not in graph or goal not in graph:
+        return None, float("inf"), 0
     queue = deque([(start, [start], 0)])
 
     visited = {start}
@@ -37,7 +38,8 @@ def bfs(graph, start, goal):
 
 # DFS
 def dfs(graph, start, goal):
-
+    if start not in graph or goal not in graph:
+        return None, float("inf"), 0
     stack = [(start, [start], 0)]
 
     visited = set()

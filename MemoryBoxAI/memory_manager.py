@@ -1,11 +1,16 @@
+
 import os
 import shutil
+
+from database import get_connection
 
 
 print("Memory Manager Started")
 
-from database import get_connection
 
+# ==============================
+# Add Memory
+# ==============================
 
 def add_memory(title, description, category_id, memory_type, file_path):
 
@@ -29,17 +34,11 @@ def add_memory(title, description, category_id, memory_type, file_path):
     conn.close()
 
     print("Memory Added Successfully!")
-    
 
-# Call the function
-add_memory(
-    "Machine Learning",
-    "Studying Linear Regression",
-    1,
-    "PDF",
-    "Files/ML.pdf"
-)
 
+# ==============================
+# View Memories
+# ==============================
 
 def view_memories():
 
@@ -57,10 +56,9 @@ def view_memories():
     conn.close()
 
 
-view_memories()
-
-
-
+# ==============================
+# Update Memory
+# ==============================
 
 def update_memory(memory_id, new_description):
 
@@ -77,17 +75,18 @@ def update_memory(memory_id, new_description):
 
     conn.commit()
 
+    if cursor.rowcount > 0:
+        print("Memory Updated Successfully!")
+    else:
+        print("Memory Not Found!")
+
     cursor.close()
     conn.close()
 
-    print("Memory Updated Successfully!")
 
-update_memory(
-    5,
-    "Studying Machine Learning and Linear Regression"
-)
-
-view_memories()
+# ==============================
+# Delete Memory
+# ==============================
 
 def delete_memory(memory_id):
 
@@ -103,14 +102,18 @@ def delete_memory(memory_id):
 
     conn.commit()
 
+    if cursor.rowcount > 0:
+        print("Memory Deleted Successfully!")
+    else:
+        print("Memory Not Found!")
+
     cursor.close()
     conn.close()
 
-    print("Memory Deleted Successfully!")
 
-delete_memory(9)
-
-view_memories()
+# ==============================
+# Upload File
+# ==============================
 
 def upload_file(source_path):
 
@@ -134,19 +137,12 @@ def upload_file(source_path):
 
     return destination_path
 
-file_path = upload_file(
-    r"C:\Users\Pc Store\Pictures\Screenshots\Screenshot 2026-12-12 155754.png"
-)
-print(file_path)
 
+# ==============================
+# Testing
+# ==============================
 
+if __name__ == "__main__":
 
-file_path = r"C:\Users\Pc Store\Downloads\seconed year courses\my track\C#\MemoryBoxAI\MemoryBoxAI\Files\Screenshot 2026-12-12 155754.png"
-
-add_memory(
-    "My Screenshot",
-    "Uploaded screenshot",
-    1,
-    "Image",
-    file_path
-)
+    print("\n----- View Memories -----")
+    view_memories()
