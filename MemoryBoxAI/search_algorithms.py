@@ -1,5 +1,6 @@
-## bfs dfs
+
 from collections import deque
+
 
 # BFS
 def bfs(graph, start, goal):
@@ -9,14 +10,10 @@ def bfs(graph, start, goal):
     visited = {start}
 
     nodes_visited = 0
-<<<<<<< HEAD
 
-=======
->>>>>>> 9ea3711984d5f40c731cc8f1298bbfa7731213f0
     while queue:
 
         current_node, path, current_cost = queue.popleft()
-        nodes_visited += 1
 
         nodes_visited += 1
 
@@ -37,27 +34,26 @@ def bfs(graph, start, goal):
 
     return None, float("inf"), nodes_visited
 
+
 # DFS
 def dfs(graph, start, goal):
 
     stack = [(start, [start], 0)]
 
     visited = set()
-    
 
     nodes_visited = 0
 
     while stack:
 
         current_node, path, current_cost = stack.pop()
-        nodes_visited += 1
 
         if current_node in visited:
             continue
 
         visited.add(current_node)
 
-
+        nodes_visited += 1
 
         if current_node == goal:
             return path, current_cost, nodes_visited
@@ -73,4 +69,3 @@ def dfs(graph, start, goal):
                 stack.append((neighbor, new_path, new_cost))
 
     return None, float("inf"), nodes_visited
-
