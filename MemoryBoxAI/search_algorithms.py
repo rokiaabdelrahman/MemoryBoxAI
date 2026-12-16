@@ -1,1 +1,61 @@
 
+from collections import deque
+
+
+def bfs(graph, start, goal):
+
+    queue = deque([(start, [start], 0)])
+
+    visited = {start}
+
+    while queue:
+
+        current_node, path, current_cost = queue.popleft()
+
+        if current_node == goal:
+            return path, current_cost
+
+        for neighbor, cost in graph[current_node]:
+
+            if neighbor not in visited:
+
+                visited.add(neighbor)
+
+                new_path = path + [neighbor]
+
+                new_cost = current_cost + cost
+
+                queue.append((neighbor, new_path, new_cost))
+
+    return None, float("inf")
+
+def dfs(graph, start, goal):
+
+    stack = [(start, [start], 0)]
+
+    visited = set()
+
+    while stack:
+
+        current_node, path, current_cost = stack.pop()
+
+        if current_node == goal:
+            return path, current_cost
+
+        if current_node in visited:
+            continue
+
+        visited.add(current_node)
+
+        for neighbor, cost in graph[current_node]:
+
+            if neighbor not in visited:
+
+                new_path = path + [neighbor]
+
+                new_cost = current_cost + cost
+
+                stack.append((neighbor, new_path, new_cost))
+
+    return None, float("inf")
+
