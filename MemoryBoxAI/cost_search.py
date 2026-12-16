@@ -1,5 +1,6 @@
 ## UCS
 
+
 import heapq
 
 
@@ -16,20 +17,20 @@ def ucs(graph, start, goal):
 
         current_node = path[-1]
 
-        if current_node == goal:
-            return path, current_cost, nodes_visited
-
         if current_node in visited:
             continue
 
         visited.add(current_node)
         nodes_visited += 1
+
+        if current_node == goal:
+            return path, current_cost, nodes_visited
+
         for neighbor, cost in graph[current_node]:
 
             if neighbor not in visited:
 
                 new_cost = current_cost + cost
-
                 new_path = path + [neighbor]
 
                 heapq.heappush(
@@ -47,15 +48,19 @@ if __name__ == "__main__":
     start = 1
     goal = 4
 
-    path, total_cost = ucs(graph, start, goal)
+    path, total_cost, nodes_visited = ucs(
+        graph, start, goal
+    )
 
     if path:
+
         print("UCS Result:")
 
         for memory_id in path:
             print(memories[memory_id])
 
         print("Total Cost:", total_cost)
+        print("Nodes Visited:", nodes_visited)
 
     else:
         print("No Path Found!")

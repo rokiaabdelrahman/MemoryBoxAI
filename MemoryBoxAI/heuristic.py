@@ -2,36 +2,69 @@
 from database import get_connection
 
 
-def get_memory_features(memory_id):
+# Store all memory features in one dictionary
+_memory_features_cache = None
+
+
+def load_memory_features():
+
+    global _memory_features_cache
+
+    if _memory_features_cache is not None:
+        return _memory_features_cache
 
     connection = get_connection()
     cursor = connection.cursor()
 
-    cursor.execute("""
-        SELECT CategoryID
-        FROM Memories
-        WHERE MemoryID = ?
-    """, (memory_id,))
+    try:
+        cursor.execute("""
+            SELECT
+                M.MemoryID,
+                M.CategoryID,
+                MT.TagID
+            FROM Memories M
+            LEFT JOIN MemoryTags MT
+                ON M.MemoryID = MT.MemoryID
+        """)
 
-    row = cursor.fetchone()
+        rows = cursor.fetchall()
 
-    if row is None:
+        _memory_features_cache = {}
+
+        for memory_id, category_id, tag_id in rows:
+
+            if memory_id not in _memory_features_cache:
+                _memory_features_cache[memory_id] = {
+                    "category": category_id,
+                    "tags": set()
+                }
+
+            if tag_id is not None:
+                _memory_features_cache[memory_id]["tags"].add(tag_id)
+
+        return _memory_features_cache
+
+    finally:
         cursor.close()
         connection.close()
+
+
+def refresh_memory_features():
+
+    global _memory_features_cache
+
+    _memory_features_cache = None
+
+
+def get_memory_features(memory_id):
+
+    features = load_memory_features()
+
+    if memory_id not in features:
         return None, set()
 
-    category_id = row[0]
-
-    cursor.execute("""
-        SELECT TagID
-        FROM MemoryTags
-        WHERE MemoryID = ?
-    """, (memory_id,))
-
-    tags = {row[0] for row in cursor.fetchall()}
-
-    cursor.close()
-    connection.close()
+    category_id = features[memory_id]["category"]
+    tags = features[memory_id]["tags"]
 
     return category_id, tags
 
@@ -59,3 +92,5 @@ def heuristic(current, goal):
 
     return category_difference + tag_difference
 
+
+   

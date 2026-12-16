@@ -50,6 +50,9 @@
     <Compile Include="search_algorithms.py">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="search_engine.py">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <InterpreterReference Include="Global|PythonCore|3.12" />

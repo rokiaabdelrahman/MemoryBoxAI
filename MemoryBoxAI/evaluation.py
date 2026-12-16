@@ -1,9 +1,9 @@
+
 import time
 
-from search_algorithms import bfs, dfs
-from cost_search import ucs
-from greedy_search import greedy_search
-from A_star import a_star
+from search_engine import ALGORITHMS
+
+
 def run_algorithm(algorithm, graph, start, goal):
 
     start_time = time.perf_counter()
@@ -15,26 +15,20 @@ def run_algorithm(algorithm, graph, start, goal):
     execution_time = end_time - start_time
 
     return result, execution_time
-def compare_algorithms(graph, start, goal):
 
-    algorithms = {
-        "BFS": bfs,
-        "DFS": dfs,
-        "UCS": ucs,
-        "Greedy": greedy_search,
-        "A*": a_star
-    }
+
+def compare_algorithms(graph, start, goal):
 
     results = {}
 
-    for name, algorithm in algorithms.items():
+    for name, algorithm in ALGORITHMS.items():
 
         result, execution_time = run_algorithm(
             algorithm, graph, start, goal
         )
 
         path, path_cost, nodes_visited = result
-            
+
         results[name] = {
             "Path": path,
             "Path Cost": path_cost,
@@ -43,6 +37,7 @@ def compare_algorithms(graph, start, goal):
         }
 
     return results
+
 
 def display_results(results):
 
@@ -58,12 +53,9 @@ def display_results(results):
         print("Execution Time:", result["Execution Time"], "seconds")
 
 
-
-
-
 if __name__ == "__main__":
 
-    from graph_builder import graph, memories
+    from graph_builder import graph
 
     start = 1
     goal = 4
