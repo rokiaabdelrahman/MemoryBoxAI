@@ -1,0 +1,69 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Memories</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>🧠 Memory Box AI</h2>
+        <a href="/memories" style="color:white; text-decoration:none;">← Back</a>
+    </header>
+
+    <main class="hero">
+        <p class="welcome">YOUR SAVED MEMORIES</p>
+        <h1>Explore Your <span>Memories</span></h1>
+        <p class="description">All your memories in one place.</p>
+
+        <div class="cards">
+            {% for memory in memories %}
+            <div class="card">
+
+                <div class="emoji">📚</div>
+
+                <h3>{{ memory[1] }}</h3>
+
+                <p>{{ memory[2] or "No description" }}</p>
+
+                <p>Category: {{ memory[3] }}</p>
+                <p>Type: {{ memory[4] }}</p>
+                <p>Date: {{ memory[5] }}</p>
+                <p>ID: {{ memory[0] }}</p>
+
+                {% if memory[6] and memory[6] != "None" %}
+                <p>📎 Attached File:</p>
+                <a href="{{ url_for('uploaded_file', filename=memory[6].replace('\\', '/').split('/')[-1]) }}"
+                   target="_blank">
+                    Open File
+                </a>
+                {% else %}
+                <p>No file attached</p>
+                {% endif %}
+
+                <form action="/delete-memory/{{ memory[0] }}" method="POST">
+                    <button type="submit"
+                            onclick="return confirm('Are you sure you want to delete this memory?')">
+                        Delete Memory
+                    </button>
+                </form>
+
+                <a href="/edit-memory/{{ memory[0] }}" class="edit-button">
+                    Edit Memory
+                </a>
+
+            </div>
+            {% else %}
+            <p>No memories found.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>Memory Box AI | Your Memories</footer>
+
+</body>
+</html>

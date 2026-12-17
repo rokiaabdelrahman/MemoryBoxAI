@@ -1,0 +1,83 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Box AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>🧠 Memory Box AI</h2>
+        <span>Intelligent Memory Management</span>
+    </header>
+
+    <main class="hero">
+
+        <p class="welcome">WELCOME TO YOUR MEMORY SPACE</p>
+
+        <h1>
+            Your Memories,<br>
+            <span>Intelligently Connected.</span>
+        </h1>
+
+        <p class="description">
+            Store your memories, connect related memories,
+            and retrieve them using intelligent search algorithms.
+        </p>
+
+        <div class="cards">
+
+            <a href="/memories" class="card">
+                <div class="emoji">➕</div>
+                <h3>Add Memory</h3>
+                <p>Save new memories and upload your files.</p>
+                <span class="view-button">Get Started </span>
+                
+            </a>
+
+            <a href="/view-memories" class="card">
+                <div class="emoji">📚</div>
+                <h3>View Memories</h3>
+                <p>Explore all your saved memories.</p>
+                <span class="view-button">View All Memories </span>
+            </a>
+
+            <a href="/view-memories" class="card">
+                <div class="emoji">✏️</div>
+                <h3>Edit & Delete</h3>
+                <p>Update or remove your saved memories.</p>
+                
+                <span class="view-button"> Manage Memories </span>
+                
+            </a>
+
+            <a href="/search" class="card">
+                <div class="emoji">🔍</div>
+                <h3>Intelligent Search</h3>
+                <p>Find connections using five AI search algorithms.</p>
+                
+                <span class="view-button">Start Searching </span>
+                
+            </a>
+
+            <a href="/evaluation" class="card">
+                <div class="emoji">📊</div>
+                <h3>Algorithm Evaluation</h3>
+                <p>Compare the performance of search algorithms.</p>
+                
+                <span class="view-button">View Evaluation </span>
+            </a>
+
+        </div>
+    </main>
+
+    <footer>
+        Memory Box AI | Artificial Intelligence Project
+    </footer>
+
+</body>
+</html>

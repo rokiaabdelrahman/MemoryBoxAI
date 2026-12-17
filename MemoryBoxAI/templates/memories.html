@@ -1,0 +1,82 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>🧠 Memory Box AI</h2>
+        <a href="/" style="color:white; text-decoration:none;">← Home</a>
+    </header>
+
+    <main class="hero">
+        <p class="welcome">YOUR PERSONAL MEMORY SPACE</p>
+        <h1>Memory <span>Management</span></h1>
+        <p class="description">
+            Organize your memories in one place.
+            Create, explore and manage your memories easily.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="emoji">➕</div>
+
+                <h3>Add Memory</h3>
+                <form action="/add-memory" method="POST" enctype="multipart/form-data">
+                    <input type="text" name="title" placeholder="Memory Title" required>
+                    <textarea name="description" placeholder="Description"></textarea>
+
+                    <select name="category_id" required>
+                        <option value="">Choose Category</option>
+                        <option value="1">Study</option>
+                        <option value="2">Personal</option>
+                        <option value="3">Work</option>
+                    </select>
+
+                    <select name="memory_type" required>
+                        <option value="">Memory Type</option>
+                        <option value="Text">Text</option>
+                        <option value="Image">Image</option>
+                        <option value="File">File</option>
+                    </select>
+
+                    <label for="memory_file">Choose Memory File</label>
+                    <input type="file" id="memory_file" name="memory_file">
+
+                    <button type="submit">Save Memory</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📚</div>
+                <h3>View Memories</h3>
+                <p>Explore all your saved memories.</p>
+                <a href="/view-memories">View Now →</a>
+            </div>
+
+            <div class="card">
+                <div class="emoji">✏️</div>
+                <h3>Update Memory</h3>
+                <p>Edit an existing memory.</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🗑️</div>
+                <h3>Delete Memory</h3>
+                <p>Remove a memory you no longer need.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>Memory Box AI | Memory Management</footer>
+
+</body>
+</html>

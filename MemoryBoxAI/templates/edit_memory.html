@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Memory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>🧠 Memory Box AI</h2>
+        <a href="/view-memories" style="color:white; text-decoration:none;">← Back</a>
+    </header>
+
+    <main class="hero">
+        <p class="welcome">UPDATE YOUR MEMORY</p>
+        <h1>Edit <span>Memory</span></h1>
+
+        <div class="cards">
+            <div class="card">
+                <form action="/update-memory/{{ memory[0] }}" method="POST">
+
+                    <input type="text" name="title"
+                           value="{{ memory[1] }}" required>
+
+                    <textarea name="description"
+                              placeholder="Description">{{ memory[2] or "" }}</textarea>
+
+                    <select name="category_id" required>
+                        <option value="1" {% if memory[3]= =1 %}selected{% endif %}>Study</option>
+                        <option value="2" {% if memory[3]= =2 %}selected{% endif %}>Personal</option>
+                        <option value="3" {% if memory[3]= =3 %}selected{% endif %}>Work</option>
+                    </select>
+
+                    <select name="memory_type" required>
+                        <option value="Text" {% if memory[4]= ="Text" %}selected{% endif %}>Text</option>
+                        <option value="Image" {% if memory[4]= ="Image" %}selected{% endif %}>Image</option>
+                        <option value="File" {% if memory[4]= ="File" %}selected{% endif %}>File</option>
+                    </select>
+
+                    <button type="submit">Save Changes</button>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

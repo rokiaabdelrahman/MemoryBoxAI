@@ -89,12 +89,12 @@ def build_graph(memories, connections):
 # Get Data and Build Graph
 # ==============================
 
-memories = get_memories()
-connections = get_connections()
+if __name__ == "__main__":
+    memories = get_memories()
+    connections = get_connections()
+    graph = build_graph(memories, connections)
 
-graph = build_graph(memories, connections)
-
-
+    
 # ==============================
 # Display Graph
 # ==============================

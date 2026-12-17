@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Evaluation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h2>🧠 Memory Box AI</h2>
+        <a href="/" style="color:white; text-decoration:none;">← Home</a>
+    </header>
+
+    <main class="hero">
+
+        <p class="welcome">ALGORITHM PERFORMANCE</p>
+
+        <h1>Algorithm <span>Evaluation</span></h1>
+
+        <p class="description">
+            Compare the performance of all five search algorithms.
+        </p>
+
+        {% if error %}
+        <div class="card">
+            <p style="color: #ff6b6b;">
+                {{ error }}
+            </p>
+        </div>
+        {% endif %}
+        <div class="cards">
+            <div class="card">
+
+                <h3>Compare Algorithms</h3>
+
+                <form action="/evaluation" method="POST">
+
+                    <label>Start Memory</label>
+                    <select name="start" required>
+                        {% for memory_id, title in memories.items() %}
+                        <option value="{{ memory_id }}">
+                            {{ title }} (ID: {{ memory_id }})
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <label>Goal Memory</label>
+                    <select name="goal" required>
+                        {% for memory_id, title in memories.items() %}
+                        <option value="{{ memory_id }}">
+                            {{ title }} (ID: {{ memory_id }})
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit">Compare Algorithms</button>
+
+                </form>
+
+            </div>
+        </div>
+
+        {% if results %}
+
+        <div class="cards">
+
+            {% for name, result in results.items() %}
+
+            <div class="card">
+
+                <h3>{{ name }}</h3>
+
+                <p><strong>Path:</strong></p>
+
+                {% if result["Path"] %}
+                {% for memory_id in result["Path"] %}
+                <p>{{ memories[memory_id] }}</p>
+                {% endfor %}
+                {% else %}
+                <p>No path found.</p>
+                {% endif %}
+
+                <p>Path Cost: {{ result["Path Cost"] }}</p>
+
+                <p>Nodes Visited: {{ result["Nodes Visited"] }}</p>
+
+                <p>
+                    Execution Time:
+                    {{ "%.8f"|format(result["Execution Time"]) }} seconds
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        Memory Box AI | Algorithm Evaluation
+    </footer>
+
+</body>
+</html>

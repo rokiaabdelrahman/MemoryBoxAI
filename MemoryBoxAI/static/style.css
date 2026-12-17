@@ -1,0 +1,234 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0D0B18;
+    color: #F5F2FF;
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #151126;
+    color: white;
+    border-bottom: 1px solid #30234D;
+}
+
+    .navbar h2 {
+        font-size: 24px;
+        color: #A77BFF;
+    }
+
+    .navbar span {
+        color: #C8C0D9;
+        font-size: 14px;
+    }
+
+.hero {
+    text-align: center;
+    padding: 85px 8% 60px;
+}
+
+.welcome {
+    color: #B58AFF;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: #F5F2FF;
+}
+
+    .hero h1 span {
+        color: #A77BFF;
+    }
+
+.description {
+    color: #B9B1CC;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 50px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    text-decoration: none;
+    text-align: left;
+    background: linear-gradient(145deg, #211936, #171326);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #443365;
+    transition: 0.3s;
+}
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px #A77BFF20;
+        border-color: #A77BFF;
+    }
+
+.emoji {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #D0B5FF;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #B9B1CC;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.card span {
+    color: #B58AFF;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #89819E;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Add Memory Form */
+
+.cards .card:first-child {
+    grid-column: span 2;
+}
+
+.card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+    .card form input,
+    .card form textarea,
+    .card form select {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #443365;
+        border-radius: 10px;
+        background: #151126;
+        color: #F5F2FF;
+        font-size: 15px;
+        outline: none;
+    }
+
+    .card form textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+        .card form input:focus,
+        .card form textarea:focus,
+        .card form select:focus {
+            border-color: #A77BFF;
+            box-shadow: 0 0 0 3px #A77BFF20;
+        }
+
+        .card form input::placeholder,
+        .card form textarea::placeholder {
+            color: #89819E;
+        }
+
+    .card form button {
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #8054D9, #A77BFF);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .card form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px #A77BFF40;
+        }
+
+@media (max-width: 800px) {
+    .cards .card:first-child {
+        grid-column: span 1;
+    }
+}
+.edit-button {
+    display: inline-block;
+    padding: 14px 20px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #8054D9, #A77BFF);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+    .edit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px #A77BFF40;
+    }
+
+
+
+
+.view-button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #8054D9, #A77BFF);
+    color: white !important;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+    .view-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px #A77BFF40;
+    }
