@@ -7,9 +7,8 @@ MemoryBox AI is an intelligent memory management system designed to help users s
 The project focuses on organizing memories using categories and tags, while discovering connections between different memories through an Undirected Graph.
 
 🖼️ Project Overview
+<img width="1344" height="756" alt="Memory Box Ai - overview" src="https://github.com/user-attachments/assets/d19e7a70-45b5-4428-b34d-5930aaa4b9f0" />
 
-![MemoryBox AI Overview](<img width="1344" height="756" alt="Memory Box Ai - overview" src="https://github.com/user-attachments/assets/088f9181-934a-4222-92a1-cd0243d0805a" />
-)
 
 ✨ Features
 
