@@ -1,5 +1,6 @@
 
 ## A*
+
 import heapq
 from heuristic import heuristic
 
@@ -14,6 +15,8 @@ def a_star(graph, start, goal):
     )
 
     best_cost = {start: 0}
+    expanded_cost = {}
+
     nodes_visited = 0
 
     while priority_queue:
@@ -30,9 +33,13 @@ def a_star(graph, start, goal):
         ):
             continue
 
-        nodes_visited += 1
+        if current_cost >= expanded_cost.get(
+            current_node, float("inf")
+        ):
+            continue
 
-        # Check if goal is reached
+        expanded_cost[current_node] = current_cost
+        nodes_visited += 1
         if current_node == goal:
             return path, current_cost, nodes_visited
 
@@ -59,6 +66,7 @@ def a_star(graph, start, goal):
                 )
 
     return None, float("inf"), nodes_visited
+<<<<<<< HEAD
 
 
 if __name__ == "__main__":
@@ -84,3 +92,5 @@ if __name__ == "__main__":
 
     else:
         print("No Path Found!")
+=======
+>>>>>>> 7c3020550f1f9f55e76da0aba1fc11ff59358f58

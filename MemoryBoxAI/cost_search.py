@@ -5,7 +5,8 @@ import heapq
 
 
 def ucs(graph, start, goal):
-
+    if start not in graph or goal not in graph:
+        return None, float("inf"), 0
     priority_queue = [(0, [start])]
 
     visited = set()

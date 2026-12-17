@@ -1,10 +1,12 @@
-## bfs dfs
+
 
 from collections import deque
 
 
+# BFS
 def bfs(graph, start, goal):
-
+    if start not in graph or goal not in graph:
+        return None, float("inf"), 0
     queue = deque([(start, [start], 0)])
 
     visited = {start}
@@ -34,12 +36,20 @@ def bfs(graph, start, goal):
 
     return None, float("inf"), nodes_visited
 
+<<<<<<< HEAD
+=======
+    return None, float("inf"), nodes_visited
+>>>>>>> 7c3020550f1f9f55e76da0aba1fc11ff59358f58
 
+
+# DFS
 def dfs(graph, start, goal):
-
+    if start not in graph or goal not in graph:
+        return None, float("inf"), 0
     stack = [(start, [start], 0)]
 
     visited = set()
+
     nodes_visited = 0
 
     while stack:
@@ -50,6 +60,11 @@ def dfs(graph, start, goal):
             continue
 
         visited.add(current_node)
+        nodes_visited += 1
+
+        if current_node == goal:
+            return path, current_cost, nodes_visited
+
         nodes_visited += 1
 
         if current_node == goal:

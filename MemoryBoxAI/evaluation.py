@@ -58,7 +58,7 @@ if __name__ == "__main__":
     from graph_builder import graph
 
     start = 1
-    goal = 4
+    goal = 1
 
     results = compare_algorithms(graph, start, goal)
 
