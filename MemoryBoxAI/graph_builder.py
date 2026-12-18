@@ -1,5 +1,4 @@
 
-
 from database import get_connection
 
 
@@ -86,23 +85,21 @@ def build_graph(memories, connections):
 
 
 # ==============================
-# Get Data and Build Graph
+# Run Graph Builder Directly
 # ==============================
 
 if __name__ == "__main__":
+
     memories = get_memories()
     connections = get_connections()
     graph = build_graph(memories, connections)
 
-    
-# ==============================
-# Display Graph
-# ==============================
+    # Display Graph
+    for memory_id, neighbors in graph.items():
 
-for memory_id, neighbors in graph.items():
+        print(memories[memory_id], "->")
 
-    print(memories[memory_id], "->")
+        for neighbor, cost in neighbors:
+            print("   ", memories[neighbor], "Cost:", cost)
 
-    for neighbor, cost in neighbors:
-        print("   ", memories[neighbor], "Cost:", cost)
 
