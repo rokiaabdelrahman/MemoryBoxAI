@@ -1,84 +1,68 @@
-
-
 from collections import deque
 
 
-# BFS
 def bfs(graph, start, goal):
     if start not in graph or goal not in graph:
-        return None, float("inf"), 0
-    queue = deque([(start, [start], 0)])
+        return None, 0, 0
 
+    queue = deque([[start]])
     visited = {start}
     nodes_visited = 0
 
     while queue:
-
-        current_node, path, current_cost = queue.popleft()
-
+        path = queue.popleft()
+        current = path[-1]
         nodes_visited += 1
 
-        if current_node == goal:
-            return path, current_cost, nodes_visited
+        if current == goal:
+            cost = 0
+            for i in range(len(path) - 1):
+                for neighbor, weight in graph[path[i]]:
+                    if neighbor == path[i + 1]:
+                        cost += weight
+                        break
 
-        for neighbor, cost in graph[current_node]:
+            return path, cost, nodes_visited
 
+        for neighbor, weight in graph[current]:
             if neighbor not in visited:
-
                 visited.add(neighbor)
+                queue.append(path + [neighbor])
 
-                new_path = path + [neighbor]
-                new_cost = current_cost + cost
-
-                queue.append(
-                    (neighbor, new_path, new_cost)
-                )
-
-    return None, float("inf"), nodes_visited
-
-<<<<<<< HEAD
-=======
-    return None, float("inf"), nodes_visited
->>>>>>> 7c3020550f1f9f55e76da0aba1fc11ff59358f58
+    return None, 0, nodes_visited
 
 
-# DFS
 def dfs(graph, start, goal):
     if start not in graph or goal not in graph:
-        return None, float("inf"), 0
-    stack = [(start, [start], 0)]
+        return None, 0, 0
 
+    stack = [[start]]
     visited = set()
-
     nodes_visited = 0
 
     while stack:
+        path = stack.pop()
+        current = path[-1]
 
-        current_node, path, current_cost = stack.pop()
-
-        if current_node in visited:
+        if current in visited:
             continue
 
-        visited.add(current_node)
+        visited.add(current)
         nodes_visited += 1
 
-        if current_node == goal:
-            return path, current_cost, nodes_visited
+        if current == goal:
+            cost = 0
+            for i in range(len(path) - 1):
+                for neighbor, weight in graph[path[i]]:
+                    if neighbor == path[i + 1]:
+                        cost += weight
+                        break
 
-        nodes_visited += 1
+            return path, cost, nodes_visited
 
-        if current_node == goal:
-            return path, current_cost, nodes_visited
-
-        for neighbor, cost in graph[current_node]:
-
+        for neighbor, weight in reversed(graph[current]):
             if neighbor not in visited:
+                stack.append(path + [neighbor])
 
-                new_path = path + [neighbor]
-                new_cost = current_cost + cost
+    return None, 0, nodes_visited
 
-                stack.append(
-                    (neighbor, new_path, new_cost)
-                )
-
-    return None, float("inf"), nodes_visited
