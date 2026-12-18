@@ -1,8 +1,15 @@
 
+
 import pyodbc
 
+
+# ==============================
+# Database Connection
+# ==============================
+
 def get_connection():
-    connection = pyodbc.connect(
+
+    connection_string = (
         "DRIVER={ODBC Driver 18 for SQL Server};"
         "SERVER=.;"
         "DATABASE=MemoryBoxAI;"
@@ -10,5 +17,6 @@ def get_connection():
         "TrustServerCertificate=yes;"
     )
 
-    return connection
+    connection = pyodbc.connect(connection_string)
 
+    return connection
