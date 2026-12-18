@@ -3,7 +3,14 @@ import heapq
 from heuristic import heuristic
 
 
+# ==============================
+# Greedy Best-First Search
+# ==============================
+
 def greedy_search(graph, start, goal):
+
+    if start not in graph or goal not in graph:
+        return None, float("inf"), 0
 
     priority_queue = []
 
@@ -57,9 +64,21 @@ def greedy_search(graph, start, goal):
     return None, float("inf"), nodes_visited
 
 
+# ==============================
+# Run Greedy Search Directly
+# ==============================
+
 if __name__ == "__main__":
 
-    from graph_builder import memories, graph
+    from graph_builder import (
+        get_memories,
+        get_connections,
+        build_graph
+    )
+
+    memories = get_memories()
+    connections = get_connections()
+    graph = build_graph(memories, connections)
 
     start = 1
     goal = 4
@@ -80,3 +99,4 @@ if __name__ == "__main__":
 
     else:
         print("No Path Found!")
+
