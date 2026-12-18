@@ -1,11 +1,11 @@
-
-## A*
-
 import heapq
 from heuristic import heuristic
 
 
 def a_star(graph, start, goal):
+
+    if start not in graph or goal not in graph:
+        return None, float("inf"), 0
 
     priority_queue = []
 
@@ -27,7 +27,6 @@ def a_star(graph, start, goal):
 
         current_node = path[-1]
 
-        # Ignore outdated paths
         if current_cost > best_cost.get(
             current_node, float("inf")
         ):
@@ -40,11 +39,11 @@ def a_star(graph, start, goal):
 
         expanded_cost[current_node] = current_cost
         nodes_visited += 1
+
         if current_node == goal:
             return path, current_cost, nodes_visited
 
-        # Explore neighbors
-        for neighbor, cost in graph[current_node]:
+        for neighbor, cost in graph.get(current_node, []):
 
             new_cost = current_cost + cost
 
@@ -66,31 +65,6 @@ def a_star(graph, start, goal):
                 )
 
     return None, float("inf"), nodes_visited
-<<<<<<< HEAD
 
 
-if __name__ == "__main__":
-
-    from graph_builder import memories, graph
-
-    start = 1
-    goal = 4
-
-    path, total_cost, nodes_visited = a_star(
-        graph, start, goal
-    )
-
-    if path:
-
-        print("A* Search Result:")
-
-        for memory_id in path:
-            print(memories[memory_id])
-
-        print("Total Cost:", total_cost)
-        print("Nodes Visited:", nodes_visited)
-
-    else:
-        print("No Path Found!")
-=======
->>>>>>> 7c3020550f1f9f55e76da0aba1fc11ff59358f58
+    
