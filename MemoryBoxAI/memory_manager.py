@@ -5,9 +5,6 @@ import shutil
 from database import get_connection
 
 
-print("Memory Manager Started")
-
-
 # ==============================
 # Add Memory
 # ==============================
@@ -17,23 +14,28 @@ def add_memory(title, description, category_id, memory_type, file_path):
     conn = get_connection()
     cursor = conn.cursor()
 
-    query = """
-        INSERT INTO Memories
-        (Title, Description, CategoryID, MemoryType, FilePath)
-        VALUES (?, ?, ?, ?, ?)
-    """
+    try:
+        query = """
+            INSERT INTO Memories
+            (Title, Description, CategoryID, MemoryType, FilePath)
+            VALUES (?, ?, ?, ?, ?)
+        """
 
-    cursor.execute(
-        query,
-        (title, description, category_id, memory_type, file_path)
-    )
+        cursor.execute(
+            query,
+            (title, description, category_id, memory_type, file_path)
+        )
 
-    conn.commit()
+        conn.commit()
+        print("Memory Added Successfully!")
 
-    cursor.close()
-    conn.close()
+    except Exception:
+        conn.rollback()
+        raise
 
-    print("Memory Added Successfully!")
+    finally:
+        cursor.close()
+        conn.close()
 
 
 # ==============================
@@ -45,15 +47,18 @@ def view_memories():
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM Memories")
+    try:
+        cursor.execute("SELECT * FROM Memories")
+        memories = cursor.fetchall()
 
-    memories = cursor.fetchall()
+        for memory in memories:
+            print(memory)
 
-    for memory in memories:
-        print(memory)
+        return memories
 
-    cursor.close()
-    conn.close()
+    finally:
+        cursor.close()
+        conn.close()
 
 
 # ==============================
@@ -65,23 +70,29 @@ def update_memory(memory_id, new_description):
     conn = get_connection()
     cursor = conn.cursor()
 
-    query = """
-        UPDATE Memories
-        SET Description = ?
-        WHERE MemoryID = ?
-    """
+    try:
+        query = """
+            UPDATE Memories
+            SET Description = ?
+            WHERE MemoryID = ?
+        """
 
-    cursor.execute(query, (new_description, memory_id))
+        cursor.execute(query, (new_description, memory_id))
 
-    conn.commit()
+        if cursor.rowcount > 0:
+            conn.commit()
+            print("Memory Updated Successfully!")
+        else:
+            conn.rollback()
+            print("Memory Not Found!")
 
-    if cursor.rowcount > 0:
-        print("Memory Updated Successfully!")
-    else:
-        print("Memory Not Found!")
+    except Exception:
+        conn.rollback()
+        raise
 
-    cursor.close()
-    conn.close()
+    finally:
+        cursor.close()
+        conn.close()
 
 
 # ==============================
@@ -93,22 +104,36 @@ def delete_memory(memory_id):
     conn = get_connection()
     cursor = conn.cursor()
 
-    query = """
-        DELETE FROM Memories
-        WHERE MemoryID = ?
-    """
+    try:
+        cursor.execute("""
+            DELETE FROM MemoryTags
+            WHERE MemoryID = ?
+        """, (memory_id,))
 
-    cursor.execute(query, (memory_id,))
+        cursor.execute("""
+            DELETE FROM MemoryConnections
+            WHERE MemoryID1 = ? OR MemoryID2 = ?
+        """, (memory_id, memory_id))
 
-    conn.commit()
+        cursor.execute("""
+            DELETE FROM Memories
+            WHERE MemoryID = ?
+        """, (memory_id,))
 
-    if cursor.rowcount > 0:
-        print("Memory Deleted Successfully!")
-    else:
-        print("Memory Not Found!")
+        if cursor.rowcount > 0:
+            conn.commit()
+            print("Memory Deleted Successfully!")
+        else:
+            conn.rollback()
+            print("Memory Not Found!")
 
-    cursor.close()
-    conn.close()
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        cursor.close()
+        conn.close()
 
 
 # ==============================
@@ -117,19 +142,27 @@ def delete_memory(memory_id):
 
 def upload_file(source_path):
 
-    if not os.path.exists(source_path):
+    if not os.path.isfile(source_path):
         print("File Not Found!")
         return None
 
     file_name = os.path.basename(source_path)
 
     project_folder = os.path.dirname(os.path.abspath(__file__))
-
     files_folder = os.path.join(project_folder, "Files")
 
     os.makedirs(files_folder, exist_ok=True)
 
     destination_path = os.path.join(files_folder, file_name)
+
+    if os.path.exists(destination_path):
+        name, extension = os.path.splitext(file_name)
+        counter = 1
+
+        while os.path.exists(destination_path):
+            new_name = f"{name}_{counter}{extension}"
+            destination_path = os.path.join(files_folder, new_name)
+            counter += 1
 
     shutil.copy2(source_path, destination_path)
 
@@ -146,3 +179,4 @@ if __name__ == "__main__":
 
     print("\n----- View Memories -----")
     view_memories()
+
