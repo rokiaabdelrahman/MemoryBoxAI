@@ -46,6 +46,7 @@ def memories():
 # Add Memory
 # ==============================
 
+
 @app.route("/add-memory", methods=["POST"])
 def add_memory():
 
@@ -59,10 +60,22 @@ def add_memory():
     if uploaded_file and uploaded_file.filename:
 
         filename = secure_filename(uploaded_file.filename)
-        file_path = os.path.join(UPLOAD_FOLDER, filename)
 
-        uploaded_file.save(file_path)
-        file_path = file_path.replace("\\", "/")
+        if filename:
+            name, extension = os.path.splitext(filename)
+            file_path = os.path.join(UPLOAD_FOLDER, filename)
+
+            counter = 1
+
+            while os.path.exists(file_path):
+                new_filename = f"{name}_{counter}{extension}"
+                file_path = os.path.join(UPLOAD_FOLDER, new_filename)
+                counter += 1
+
+            uploaded_file.save(file_path)
+            file_path = file_path.replace("\\", "/")
+        else:
+            file_path = "None"
 
     else:
         file_path = "None"
@@ -81,7 +94,6 @@ def add_memory():
     conn.close()
 
     return redirect(url_for("memories"))
-
 
 # ==============================
 # View Memories
