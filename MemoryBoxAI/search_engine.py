@@ -1,11 +1,16 @@
 
+import time
+
 from search_algorithms import bfs, dfs
 from cost_search import ucs
 from greedy_search import greedy_search
 from A_star import a_star
-import time
 
+
+# ==============================
 # Available Search Algorithms
+# ==============================
+
 ALGORITHMS = {
     "BFS": bfs,
     "DFS": dfs,
@@ -15,6 +20,9 @@ ALGORITHMS = {
 }
 
 
+# ==============================
+# Search Memory
+# ==============================
 
 def search_memory(graph, start, goal, algorithm_name):
 
@@ -41,12 +49,27 @@ def search_memory(graph, start, goal, algorithm_name):
         "Path": path,
         "Path Cost": path_cost,
         "Nodes Visited": nodes_visited,
-        "Execution Time": execution_time
+        "Execution Time": execution_time,
+        "Found": path is not None
     }
+
+
+# ==============================
+# Run Search Engine Directly
+# ==============================
 
 if __name__ == "__main__":
 
-    from graph_builder import graph, memories
+    from graph_builder import (
+        get_memories,
+        get_connections,
+        build_graph
+    )
+
+    memories = get_memories()
+    connections = get_connections()
+
+    graph = build_graph(memories, connections)
 
     start = 1
     goal = 4
@@ -60,13 +83,21 @@ if __name__ == "__main__":
 
     print("\nSearch Engine Result")
     print("--------------------")
+
     print("Algorithm:", result["Algorithm"])
+    print("Found:", result["Found"])
     print("Path:", result["Path"])
     print("Path Cost:", result["Path Cost"])
     print("Nodes Visited:", result["Nodes Visited"])
     print("Execution Time:", result["Execution Time"], "seconds")
 
     if result["Path"]:
+
         print("\nMemory Path:")
+
         for memory_id in result["Path"]:
             print(memories[memory_id])
+
+    else:
+        print("No Path Found!")
+
