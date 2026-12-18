@@ -1,96 +1,105 @@
 
-from database import get_connection
+
+import heapq
 
 
-# Store all memory features in one dictionary
-_memory_features_cache = None
+# ==============================
+# Uniform Cost Search (UCS)
+# ==============================
 
+def ucs(graph, start, goal):
 
-def load_memory_features():
+    if start not in graph or goal not in graph:
+        return None, float("inf"), 0
 
-    global _memory_features_cache
+    priority_queue = []
 
-    if _memory_features_cache is not None:
-        return _memory_features_cache
-
-    connection = get_connection()
-    cursor = connection.cursor()
-
-    try:
-        cursor.execute("""
-            SELECT
-                M.MemoryID,
-                M.CategoryID,
-                MT.TagID
-            FROM Memories M
-            LEFT JOIN MemoryTags MT
-                ON M.MemoryID = MT.MemoryID
-        """)
-
-        rows = cursor.fetchall()
-
-        _memory_features_cache = {}
-
-        for memory_id, category_id, tag_id in rows:
-
-            if memory_id not in _memory_features_cache:
-                _memory_features_cache[memory_id] = {
-                    "category": category_id,
-                    "tags": set()
-                }
-
-            if tag_id is not None:
-                _memory_features_cache[memory_id]["tags"].add(tag_id)
-
-        return _memory_features_cache
-
-    finally:
-        cursor.close()
-        connection.close()
-
-
-def refresh_memory_features():
-
-    global _memory_features_cache
-
-    _memory_features_cache = None
-
-
-def get_memory_features(memory_id):
-
-    features = load_memory_features()
-
-    if memory_id not in features:
-        return None, set()
-
-    category_id = features[memory_id]["category"]
-    tags = features[memory_id]["tags"]
-
-    return category_id, tags
-
-
-def heuristic(current, goal):
-
-    current_category, current_tags = get_memory_features(current)
-    goal_category, goal_tags = get_memory_features(goal)
-
-    if current_category is None or goal_category is None:
-        return 1
-
-    category_difference = (
-        0 if current_category == goal_category else 1
+    heapq.heappush(
+        priority_queue,
+        (0, [start])
     )
 
-    shared_tags = current_tags.intersection(goal_tags)
-    all_tags = current_tags.union(goal_tags)
+    best_cost = {start: 0}
+    visited = set()
+    nodes_visited = 0
 
-    if not all_tags:
-        tag_difference = 0
+    while priority_queue:
+
+        current_cost, path = heapq.heappop(priority_queue)
+
+        current_node = path[-1]
+
+        # Ignore outdated paths
+        if current_cost > best_cost.get(
+            current_node, float("inf")
+        ):
+            continue
+
+        if current_node in visited:
+            continue
+
+        visited.add(current_node)
+        nodes_visited += 1
+
+        # Goal reached
+        if current_node == goal:
+            return path, current_cost, nodes_visited
+
+        # Explore neighbors
+        for neighbor, cost in graph[current_node]:
+
+            if neighbor not in visited:
+
+                new_cost = current_cost + cost
+
+                if new_cost < best_cost.get(
+                    neighbor, float("inf")
+                ):
+
+                    best_cost[neighbor] = new_cost
+
+                    new_path = path + [neighbor]
+
+                    heapq.heappush(
+                        priority_queue,
+                        (new_cost, new_path)
+                    )
+
+    return None, float("inf"), nodes_visited
+
+
+# ==============================
+# Run UCS Directly
+# ==============================
+
+if __name__ == "__main__":
+
+    from graph_builder import (
+        get_memories,
+        get_connections,
+        build_graph
+    )
+
+    memories = get_memories()
+    connections = get_connections()
+    graph = build_graph(memories, connections)
+
+    start = 1
+    goal = 4
+
+    path, total_cost, nodes_visited = ucs(
+        graph, start, goal
+    )
+
+    if path:
+
+        print("UCS Result:")
+
+        for memory_id in path:
+            print(memories[memory_id])
+
+        print("Total Cost:", total_cost)
+        print("Nodes Visited:", nodes_visited)
+
     else:
-        similarity = len(shared_tags) / len(all_tags)
-        tag_difference = 1 - similarity
-
-    return category_difference + tag_difference
-
-
-   
+        print("No Path Found!")
