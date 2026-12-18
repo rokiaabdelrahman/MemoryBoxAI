@@ -5,6 +5,7 @@ from database import get_connection
 from graph_builder import get_memories, get_connections, build_graph
 from search_engine import search_memory
 from evaluation import compare_algorithms
+from memory_manager import delete_memory as delete_memory_record
 import os
 
 
@@ -117,17 +118,11 @@ def view_memories():
 @app.route("/delete-memory/<int:memory_id>", methods=["POST"])
 def delete_memory(memory_id):
 
-    conn = get_connection()
-    cursor = conn.cursor()
+    try:
+        delete_memory_record(memory_id)
 
-    cursor.execute(
-        "DELETE FROM Memories WHERE MemoryID = ?",
-        memory_id
-    )
-
-    conn.commit()
-    cursor.close()
-    conn.close()
+    except Exception as e:
+        print("Error deleting memory:", e)
 
     return redirect(url_for("view_memories"))
 
@@ -276,3 +271,5 @@ def evaluation():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
