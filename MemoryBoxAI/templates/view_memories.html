@@ -19,7 +19,15 @@
         <p class="welcome">YOUR SAVED MEMORIES</p>
         <h1>Explore Your <span>Memories</span></h1>
         <p class="description">All your memories in one place.</p>
-
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
         <div class="cards">
             {% for memory in memories %}
             <div class="card">
