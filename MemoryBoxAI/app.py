@@ -1,15 +1,26 @@
 
-from flask import Flask, render_template, request, redirect, url_for, send_from_directory
+from flask import (
+    Flask,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    send_from_directory,
+    flash
+)
+
 from werkzeug.utils import secure_filename
 from database import get_connection
 from graph_builder import get_memories, get_connections, build_graph
 from search_engine import search_memory
 from evaluation import compare_algorithms
 from memory_manager import delete_memory as delete_memory_record
+
 import os
 
 
 app = Flask(__name__)
+app.secret_key = "memory-box-secret-key"
 
 UPLOAD_FOLDER = "Files"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -46,7 +57,6 @@ def memories():
 # Add Memory
 # ==============================
 
-
 @app.route("/add-memory", methods=["POST"])
 def add_memory():
 
@@ -74,6 +84,7 @@ def add_memory():
 
             uploaded_file.save(file_path)
             file_path = file_path.replace("\\", "/")
+
         else:
             file_path = "None"
 
@@ -94,6 +105,7 @@ def add_memory():
     conn.close()
 
     return redirect(url_for("memories"))
+
 
 # ==============================
 # View Memories
@@ -120,7 +132,10 @@ def view_memories():
     cursor.close()
     conn.close()
 
-    return render_template("view_memories.html", memories=memories)
+    return render_template(
+        "view_memories.html",
+        memories=memories
+    )
 
 
 # ==============================
@@ -132,9 +147,11 @@ def delete_memory(memory_id):
 
     try:
         delete_memory_record(memory_id)
+        flash("Memory deleted successfully!", "success")
 
     except Exception as e:
         print("Error deleting memory:", e)
+        flash("Failed to delete memory. Please try again.", "error")
 
     return redirect(url_for("view_memories"))
 
@@ -160,7 +177,10 @@ def edit_memory(memory_id):
     cursor.close()
     conn.close()
 
-    return render_template("edit_memory.html", memory=memory)
+    return render_template(
+        "edit_memory.html",
+        memory=memory
+    )
 
 
 # ==============================
@@ -258,7 +278,9 @@ def evaluation():
             graph = build_graph(memories, connections)
 
             if start not in memories or goal not in memories:
-                raise ValueError("Start or Goal Memory does not exist.")
+                raise ValueError(
+                    "Start or Goal Memory does not exist."
+                )
 
             results = compare_algorithms(
                 graph,
@@ -285,3 +307,6 @@ if __name__ == "__main__":
     app.run(debug=True)
 
 
+
+   
+    
